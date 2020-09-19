@@ -29,7 +29,7 @@ boolean Repository::addFamilyNumber(String &number) {
         return false;
     }
     if (familyNumber_0 == UNDEFINED_NUMBER) {
-        familyNumber_0 = number;ff
+        familyNumber_0 = number;
         return true;
     } else if (familyNumber_1 == UNDEFINED_NUMBER) {
         familyNumber_1 = number;
