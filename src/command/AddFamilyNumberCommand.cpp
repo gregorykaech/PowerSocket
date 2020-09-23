@@ -8,15 +8,15 @@ AddFamilyNumberCommand::AddFamilyNumberCommand(String &message, String &remoteNu
         : Command(message, remoteNumber) {
     if (tokens.size() == 2) {
         familyNumber = tokens.at(1);
-        valid = true;
+        valid = Repository::isEmpty(familyNumber);
     }
 }
 
 void AddFamilyNumberCommand::execute() {
     if (valid && REPO.addFamilyNumber(familyNumber)) {
-        Serial.println("Add Family Number: " + familyNumber + " registered");
-        sendMessage(familyNumber + " is registered as family number", remoteNumber);
+        Log.notice("Add Family Number: %s registered\n", familyNumber.c_str());
+        SMSUTILS::sendMessage(familyNumber + " is registered as family number", remoteNumber);
     } else {
-        Serial.println("Add Family Number: error");
+        Log.warning("Add Family Number: error\n");
     }
 }

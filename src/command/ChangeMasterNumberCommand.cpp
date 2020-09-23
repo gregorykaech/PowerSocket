@@ -9,15 +9,16 @@ ChangeMasterNumberCommand::ChangeMasterNumberCommand(String &message, String &re
         : Command(message, remoteNumber) {
     if (tokens.size() == 2) {
         newMasterNumber = tokens.at(1);
-        valid = true;
+        valid = !Repository::isEmpty(newMasterNumber);
     }
 }
 
 void ChangeMasterNumberCommand::execute() {
-    if (valid && REPO.setMasterNumber(newMasterNumber)) {
-        Serial.println("Change Master Number: " + newMasterNumber + " registered");
-        sendMessage(newMasterNumber + " is registered as new master number", remoteNumber);
+    if (valid) {
+        REPO.setMasterNumber(newMasterNumber);
+        Log.notice("Change Master Number: %s registered\n", newMasterNumber.c_str());
+        SMSUTILS::sendMessage(newMasterNumber + " is registered as new master number", remoteNumber);
     } else {
-        Serial.println("Change Master Number: error");
+        Log.warning("Change Master Number: error\n");
     }
 }

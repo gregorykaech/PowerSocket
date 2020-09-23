@@ -11,10 +11,10 @@ MainSocketStatusCommand::MainSocketStatusCommand(String &message, String &remote
 
 void MainSocketStatusCommand::execute() {
     if (valid) {
-        Log.notice("Main Socket Status");
-        sendMessage("Main unit: ON/OFF 00.0C", remoteNumber);
+        Log.notice("Main Socket Status\n");
+        SMSUTILS::sendMessage("Main unit: ON/OFF 00.0C\n", remoteNumber);
     } else {
-        Log.warning("Main Socket Status: error");
+        Log.warning("Main Socket Status: error\n");
     }
 
 }

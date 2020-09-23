@@ -9,6 +9,6 @@ NotImplementedCommand::NotImplementedCommand(String &message, String &remoteNumb
 }
 
 void NotImplementedCommand::execute() {
-    Log.notice("NotImplementedCommand");
-    sendMessage("The command " + code + " is not yet implemented", remoteNumber);
+    Log.notice("NotImplementedCommand\n");
+    SMSUTILS::sendMessage("The command " + code + " is not yet implemented", remoteNumber);
 }

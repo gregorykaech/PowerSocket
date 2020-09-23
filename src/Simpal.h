@@ -10,14 +10,14 @@
 class Simpal {
 
 public:
-    void process(String &message, String &remoteNumber);
-
+     void process(String &message, String &remoteNumber);
+    void update();
 private:
-    Command *createCommand(String &message, String &remoteNumber);
+    static Command *createCommand(String &message, String &remoteNumber);
 
-    bool authorize(String & message, String &number);
+    static bool authorize(String & message, String &number);
 
-    int extractCode(String &message);
+    static int extractCode(String &message);
 };
 
 

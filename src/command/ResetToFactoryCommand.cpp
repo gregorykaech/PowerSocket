@@ -14,18 +14,11 @@ ResetToFactoryCommand::ResetToFactoryCommand(String &message, String &remoteNumb
 }
 
 void ResetToFactoryCommand::execute() {
-    if (valid && resetToFactorySetting()) {
-        Log.notice("Reset to factory setting: ok");
-        sendMessage("Main unit is reset to factory settings", remoteNumber);
+    if (valid && (password == REPO.getPassword())) {
+        REPO.reset();
+        Log.notice("Reset to factory setting: ok\n");
+        SMSUTILS::sendMessage("Main unit is reset to factory settings", remoteNumber);
     } else {
-        Log.warning("Reset to factory setting: error");
+        Log.warning("Reset to factory setting: error\n");
     }
 }
-
-boolean ResetToFactoryCommand::resetToFactorySetting() {
-    if (password == REPO.getPassword()) {
-        return REPO.reset();
-    }
-    Log.verbose("Wrong password");
-    return false;
-};

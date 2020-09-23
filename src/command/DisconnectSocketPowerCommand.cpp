@@ -11,9 +11,9 @@ DisconnectSocketPowerCommand::DisconnectSocketPowerCommand(String &message, Stri
 
 void DisconnectSocketPowerCommand::execute() {
     if (valid) {
-        Log.notice("Disconnect Socket Power: OFF");
-        sendMessage("Main unit: OFF", remoteNumber);
+        Log.notice("Disconnect Socket Power: OFF\n");
+        SMSUTILS::sendMessage("Main unit: OFF", remoteNumber);
     } else {
-        Log.warning("Disconnect Socket Power: error");
+        Log.warning("Disconnect Socket Power: error\n");
     }
 }

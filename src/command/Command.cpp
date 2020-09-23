@@ -18,7 +18,6 @@ Command::Command(String &message, String &remoteNumber) {
         for (unsigned int i = 1; i < message.length(); ++i) {
             char aChar = message.charAt(i);
             if (aChar == separator) {
-                Log.verbose("token %d: %s", i, token.c_str());
                 tokens.push_back(token);
                 token = "";
             } else {
@@ -28,5 +27,4 @@ Command::Command(String &message, String &remoteNumber) {
         code = tokens.at(0);
     }
     this->remoteNumber = remoteNumber;
-    Log.verbose("remote number: %s", remoteNumber);
 }

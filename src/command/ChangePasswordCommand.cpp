@@ -14,16 +14,17 @@ ChangePasswordCommand::ChangePasswordCommand(String &message, String &remoteNumb
 
 void ChangePasswordCommand::execute() {
     if (valid && changePassword()) {
-        Serial.println("Change Password: successfully. New password is " + newPassword);
-        sendMessage("Password has changed", remoteNumber);
+        Log.notice("Change Password: successfully. New password is '%s'\n", newPassword.c_str());
+        SMSUTILS::sendMessage("Password has changed", remoteNumber);
     } else {
-        Serial.println("Change Password: error");
+        Log.warning("Change Password: error\n");
     }
 }
 
 boolean ChangePasswordCommand::changePassword() {
     if (oldPassword == REPO.getPassword()) {
-        return REPO.setPassword(newPassword);
+        REPO.setPassword(newPassword);
+        return true;
     }
     return false;
 }

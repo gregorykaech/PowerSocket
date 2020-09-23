@@ -16,8 +16,6 @@ public:
     void execute() override;
 
 private:
-    boolean resetToFactorySetting();
-
     boolean valid = false;
     String password;
 };

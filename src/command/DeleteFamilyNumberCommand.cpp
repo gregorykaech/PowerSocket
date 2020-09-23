@@ -11,24 +11,25 @@ DeleteFamilyNumberCommand::DeleteFamilyNumberCommand(String &message, String &re
         valid = true;
     } else if (tokens.size() == 2) {
         familyNumber = tokens.at(1);
-        valid = true;
+        valid = !Repository::isEmpty(familyNumber);
     }
 }
 
 void DeleteFamilyNumberCommand::execute() {
-    if ((tokens.size() == 1) && REPO.deleteFamilyNumbers()) {
+    if (tokens.size() == 1) {
         //
         // Delete all family numbers
         //
-        Log.notice("Delete Family Number: Delete all family numbers");
-        sendMessage("All family numbers are deleted", remoteNumber);
+        REPO.deleteFamilyNumbers();
+        Log.notice("Delete Family Number: Delete all family numbers\n");
+        SMSUTILS::sendMessage("All family numbers are deleted", remoteNumber);
     } else if ((tokens.size() == 2) && REPO.deleteFamilyNumber(familyNumber)) {
         //
         // Delete one family number
         //
-        Log.notice("Delete Family Number: %s is deleted", familyNumber.c_str());
-        sendMessage(familyNumber + " is unregistered as family number", remoteNumber);
+        Log.notice("Delete Family Number: %s is deleted\n", familyNumber.c_str());
+        SMSUTILS::sendMessage(familyNumber + " is unregistered as family number", remoteNumber);
     } else {
-        Log.warning("Delete Family Number: error");
+        Log.warning("Delete Family Number: error\n");
     }
 }

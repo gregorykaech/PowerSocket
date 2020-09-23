@@ -3,97 +3,225 @@
 //
 
 #include "Repository.h"
+//#include <FlashStorage.h>
+#include "ArduinoLog.h"
 
-#define DEFAULT_PASSWORD "1234"
+#define DEFAULT_PASSWORD String("1234")
+#define EMPTY String("")
+
+//FlashStorage(configuration_flash_store, Configuration)
 
 Repository::Repository() {
-    masterNumber = "+41797173919";
-    familyNumber_0 = UNDEFINED_NUMBER;
-    familyNumber_1 = UNDEFINED_NUMBER;
-    familyNumber_2 = UNDEFINED_NUMBER;
-    familyNumber_3 = UNDEFINED_NUMBER;
-    password = DEFAULT_PASSWORD;
+    //configuration = configuration_flash_store.read();
+    if (configuration.valid == false) {
+        Log.trace("Repository initialization\n");
+        reset();
+        configuration.valid = true;
+        commit();
+    }
 }
 
-boolean Repository::setMasterNumber(String &number) {
-    masterNumber = number;
-    return true;
+void Repository::setMasterNumber(String &number) {
+    setMasterNumberI(number);
+    commit();
 }
 
 String Repository::getMasterNumber() {
-    return masterNumber;
+    return getMasterNumberI();
 }
 
 boolean Repository::addFamilyNumber(String &number) {
-    if (containsFamilyNumber(number)) {
-        return false;
+    boolean result = false;
+    if (!containsFamilyNumber(number)) {
+        if (isEmpty(getFamilyNumber0I())) {
+            setFamilyNumber0I(EMPTY);
+            result = true;
+        } else if (isEmpty(getFamilyNumber1I())) {
+            setFamilyNumber1I(EMPTY);
+            result = true;
+        } else if (isEmpty(getFamilyNumber2I())) {
+            setFamilyNumber2I(EMPTY);
+            result = true;
+        } else if (isEmpty(getFamilyNumber3I())) {
+            setFamilyNumber3I(EMPTY);
+            result = true;
+        }
     }
-    if (familyNumber_0 == UNDEFINED_NUMBER) {
-        familyNumber_0 = number;
-        return true;
-    } else if (familyNumber_1 == UNDEFINED_NUMBER) {
-        familyNumber_1 = number;
-        return true;
-    } else if (familyNumber_2 == UNDEFINED_NUMBER) {
-        familyNumber_2 = number;
-        return true;
-    } else if (familyNumber_3 == UNDEFINED_NUMBER) {
-        familyNumber_3 = number;
-        return true;
-    } else {
-        return false;
+    if (result) {
+        commit();
     }
+    return result;
 }
 
 boolean Repository::deleteFamilyNumber(String &number) {
-    if (number == familyNumber_0) {
-        familyNumber_0 = UNDEFINED_NUMBER;
-        return true;
-    } else if (number == familyNumber_1) {
-        familyNumber_1 = UNDEFINED_NUMBER;
-        return true;
-    } else if (number == familyNumber_2) {
-        familyNumber_2 = UNDEFINED_NUMBER;
-        return true;
-    } else if (number == familyNumber_3) {
-        familyNumber_3 = UNDEFINED_NUMBER;
-        return true;
-    } else {
-        return false;
+    boolean result = false;
+    if (number == getFamilyNumber0I()) {
+        setFamilyNumber0I(EMPTY);
+        result = true;
+    } else if (number == getFamilyNumber1I()) {
+        setFamilyNumber1I(EMPTY);
+        result = true;
+    } else if (number == getFamilyNumber2I()) {
+        setFamilyNumber2I(EMPTY);
+        result = true;
+    } else if (number == getFamilyNumber3I()) {
+        setFamilyNumber3I(EMPTY);
+        result = true;
     }
+    if (result) {
+        commit();
+    }
+    return result;
 }
 
 boolean Repository::containsFamilyNumber(String &number) {
-    return (number == familyNumber_0) ||
-           (number == familyNumber_1) ||
-           (number == familyNumber_2) ||
-           (number == familyNumber_3);
+    return (number == getFamilyNumber0I()) ||
+           (number == getFamilyNumber1I()) ||
+           (number == getFamilyNumber2I()) ||
+           (number == getFamilyNumber3I());
 }
 
-boolean Repository::deleteFamilyNumbers() {
-    familyNumber_0 = UNDEFINED_NUMBER;
-    familyNumber_1 = UNDEFINED_NUMBER;
-    familyNumber_2 = UNDEFINED_NUMBER;
-    familyNumber_3 = UNDEFINED_NUMBER;
-    return true;
+void Repository::deleteFamilyNumbers() {
+    setFamilyNumber0I(EMPTY);
+    setFamilyNumber1I(EMPTY);
+    setFamilyNumber2I(EMPTY);
+    setFamilyNumber3I(EMPTY);
+    commit();
 }
 
 String Repository::getPassword() {
-    return password;
+    return getPasswordI();
 }
 
-boolean Repository::setPassword(String &newPassword) {
-    return password = newPassword;
+void Repository::setPassword(String &newPassword) {
+    setPasswordI(newPassword);
+    commit();
 }
 
-boolean Repository::reset() {
-    masterNumber = UNDEFINED_NUMBER;
-    familyNumber_0 = UNDEFINED_NUMBER;
-    familyNumber_1 = UNDEFINED_NUMBER;
-    familyNumber_2 = UNDEFINED_NUMBER;
-    familyNumber_3 = UNDEFINED_NUMBER;
-    password = DEFAULT_PASSWORD;
-    return true;
+void Repository::reset() {
+    Log.trace("Repository::reset()\n");
+//    setMasterNumberI(EMPTY);
+    setMasterNumberI(String("+41797173919"));
+    setFamilyNumber0I(EMPTY);
+    setFamilyNumber1I(EMPTY);
+    setFamilyNumber2I(EMPTY);
+    setFamilyNumber3I(EMPTY);
+    setPasswordI(DEFAULT_PASSWORD);
+//    setSmsUserNotificationI(true);
+    setSmsUserNotificationI(false);
+    setICCID(EMPTY);
+    commit();
 }
+
+boolean Repository::getSmsUserNotification() const {
+    return getSmsUserNotificationI();
+}
+
+void Repository::setSmsUserNotification(boolean smsUserNotification) {
+    setSmsUserNotificationI(smsUserNotification);
+    commit();
+}
+
+void Repository::commit() {
+    Log.trace("Repository::commit()\n");
+//    configuration_flash_store.write(configuration);
+}
+
+boolean Repository::isEmpty(String const &aString) {
+    return aString == EMPTY;
+}
+
+const String Repository::getICCID() {
+    return getICCIDI();
+}
+
+void Repository::setICCID(String iccid) {
+    setICCIDI(iccid);
+    commit();
+}
+
 
 Repository REPO;
+
+//
+// Repo internal accessors
+//
+String Repository::getMasterNumberI() const {
+    Log.verbose("get masterNumber:%s\n", configuration.masterNumber);
+    return String(configuration.masterNumber);
+}
+
+String Repository::getFamilyNumber0I() const {
+    Log.verbose("get familyNumber_0:%s\n", configuration.familyNumber_0);
+    return String(configuration.familyNumber_0);
+}
+
+String Repository::getFamilyNumber1I() const {
+    Log.verbose("get familyNumber_1:%s\n", configuration.familyNumber_1);
+    return String(configuration.familyNumber_1);
+}
+
+String Repository::getFamilyNumber2I() const {
+    Log.verbose("get familyNumber_2:%s\n", configuration.familyNumber_2);
+    return String(configuration.familyNumber_2);
+}
+
+String Repository::getFamilyNumber3I() const {
+    Log.verbose("get familyNumber_3:%s\n", configuration.familyNumber_3);
+    return String(configuration.familyNumber_3);
+}
+
+String Repository::getPasswordI() const {
+    Log.verbose("get password:%s\n", configuration.password);
+    return String(configuration.password);
+}
+
+void Repository::setMasterNumberI(String number) {
+    Log.verbose("set masterNumber:%s\n", number.c_str());
+    number.toCharArray(configuration.masterNumber, STR_LENGHT);
+}
+
+void Repository::setFamilyNumber0I(String number) {
+    Log.verbose("set familyNumber_0:%s\n", number.c_str());
+    number.toCharArray(configuration.familyNumber_0, STR_LENGHT);
+}
+
+void Repository::setFamilyNumber1I(String number) {
+    Log.verbose("set familyNumber_1:%s\n", number.c_str());
+    number.toCharArray(configuration.familyNumber_1, STR_LENGHT);
+}
+
+void Repository::setFamilyNumber2I(String number) {
+    Log.verbose("set familyNumber_2:%s\n", number.c_str());
+    number.toCharArray(configuration.familyNumber_2, STR_LENGHT);
+}
+
+void Repository::setFamilyNumber3I(String number) {
+    Log.verbose("set familyNumber_3:%s\n", number.c_str());
+    number.toCharArray(configuration.familyNumber_3, STR_LENGHT);
+}
+
+void Repository::setPasswordI(String password) {
+    Log.verbose("set password:%s\n", password.c_str());
+    password.toCharArray(configuration.password, STR_LENGHT);
+}
+
+boolean Repository::getSmsUserNotificationI() const {
+    Log.verbose("get SmsUserNotificationI:%T\n", configuration.smsUserNotification);
+    return configuration.smsUserNotification;
+}
+
+void Repository::setSmsUserNotificationI(boolean smsUserNotification) {
+    Log.verbose("set SmsUserNotificationI:%T\n", smsUserNotification);
+    configuration.smsUserNotification = smsUserNotification;
+}
+
+String Repository::getICCIDI() const {
+    Log.verbose("get ICCID:%s\n", configuration.iccid);
+    return String(configuration.iccid) + "\n";
+}
+
+void Repository::setICCIDI(String iccid) {
+    Log.verbose("set ICCID:%s\n", iccid.c_str());
+    iccid.toCharArray(configuration.iccid, STR_LENGHT);
+}

@@ -7,7 +7,7 @@
 
 #include <Arduino.h>
 #include <Array.h>
-#include "smsutils.h"
+#include "SmsUtils.h"
 #include "Repository.h"
 #include "ArduinoLog.h"
 

@@ -12,9 +12,9 @@ ConnectSocketPowerCommand::ConnectSocketPowerCommand(String &message, String &re
 
 void ConnectSocketPowerCommand::execute() {
     if (valid) {
-        Log.notice("Connect Socket Power: ON");
-        sendMessage("Main unit: ON", remoteNumber);
+        Log.notice("Connect Socket Power: ON\n");
+        SMSUTILS::sendMessage("Main unit: ON", remoteNumber);
     } else {
-        Log.warning("Connect Socket Power: error");
+        Log.warning("Connect Socket Power: error\n");
     }
 }
