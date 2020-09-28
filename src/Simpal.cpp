@@ -17,6 +17,7 @@
 #include "command/ChangePasswordCommand.h"
 #include "command/DelaySwitchingCommand.h"
 #include "command/DeactivateDelayCommand.h"
+#include "command/SetCalendarCommand.h"
 
 void Simpal::process(String &message, String &remoteNumber) {
     //
@@ -94,8 +95,10 @@ Command *Simpal::createCommand(String &message, String &remoteNumber) {
             //
             // Calendar control
             //
-        case 19:
         case 20:
+            return new SetCalendarCommand(message, remoteNumber);
+
+        case 19:
         case 64:
 
 

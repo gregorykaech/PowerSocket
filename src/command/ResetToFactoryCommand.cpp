@@ -17,7 +17,7 @@ void ResetToFactoryCommand::execute() {
     if (valid && (password == REPO.getPassword())) {
         REPO.reset();
         Log.notice("Reset to factory setting: ok\n");
-        SMSUTILS::sendMessage("Main unit is reset to factory settings", remoteNumber);
+        SMSUTILS::sendMessage("Module reset to factory settings", remoteNumber);
     } else {
         Log.warning("Reset to factory setting: error\n");
     }

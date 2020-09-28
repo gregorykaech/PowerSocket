@@ -3,10 +3,10 @@
 #include "Simpal.h"
 #include "ArduinoLog.h"
 #include "RTCZero.h"
-#include "TimeLib.h"
 
 #define RELAY_PIN
 #define BUZZER_PIN  5
+
 Simpal simpal;
 RTCZero rtc;
 extern ModemClass MODEM;
@@ -55,6 +55,10 @@ void setup() {
     if (ICCID != REPO.getICCID()) {
         Log.notice("Factory reset\n");
         REPO.reset();
+    }
+    Serial.println(REPO.getICCID());
+    Serial.println(REPO.getICCID().length());
+    if (REPO.getICCID() == "") {
         REPO.setICCID(ICCID);
     }
     //
@@ -71,7 +75,7 @@ void setup() {
     // Module initialized
     //
     digitalWrite(LED_BUILTIN, HIGH);
-    Log.notice("Module initialized on %d/%d/%d at %d:%d:%d\n", rtc.getDay(), rtc.getMonth(), rtc.getYear(),
+    Log.notice("Module initialized on %d/%d/%d %d:%d:%d\n", rtc.getDay(), rtc.getMonth(), rtc.getYear(),
                rtc.getHours(), rtc.getMinutes(), rtc.getSeconds());
     signalActivity();
     SMSUTILS::sendMessage("Power socket is started", REPO.getMasterNumber());
@@ -83,7 +87,7 @@ void loop() {
     // If there are any SMSs available
     //
     if (SMSUTILS::smsAvailable()) {
-        Log.notice("SMS received on %d/%d/%d at %d:%d:%d\n", rtc.getDay(), rtc.getMonth(), rtc.getYear(),
+        Log.notice("SMS received on %d/%d/%d %d:%d:%d\n", rtc.getDay(), rtc.getMonth(), rtc.getYear(),
                    rtc.getHours(), rtc.getMinutes(), rtc.getSeconds());
         signalActivity();
         //

@@ -13,7 +13,7 @@
 
 Repository::Repository() {
     //configuration = configuration_flash_store.read();
-    if (configuration.valid == false) {
+    if (!configuration.valid) {
         Log.trace("Repository initialization\n");
         reset();
         configuration.valid = true;
@@ -109,7 +109,7 @@ void Repository::reset() {
     setPasswordI(DEFAULT_PASSWORD);
 //    setSmsUserNotificationI(true);
     setSmsUserNotificationI(false);
-    setICCID(EMPTY);
+    setICCIDI(EMPTY);
     commit();
 }
 
@@ -131,7 +131,7 @@ boolean Repository::isEmpty(String const &aString) {
     return aString == EMPTY;
 }
 
-const String Repository::getICCID() {
+String Repository::getICCID() {
     return getICCIDI();
 }
 
@@ -140,6 +140,41 @@ void Repository::setICCID(String iccid) {
     commit();
 }
 
+void Repository::setCalendarWorkDay(int workDay) {
+    setCalendarWorkDayI(workDay);
+    commit();
+}
+
+void Repository::setCalendarStartTime(int startTime) {
+    setCalendarStartTimeI(startTime);
+    commit();
+}
+
+void Repository::setCalendarEndTime(int endTime) {
+    setCalendarEndTimeI(endTime);
+    commit();
+}
+
+int Repository::getCalendarWorkDay() {
+    return getCalendarWorkDayI();
+}
+
+int Repository::getCalendarStartTime() {
+    return getCalendarStartTimeI();
+}
+
+int Repository::getCalendarEndTime() {
+    return getCalendarEndTimeI();
+}
+
+void Repository::setCalendarActivate(bool activate) {
+    setCalendarActivateI(activate);
+    commit();
+}
+
+bool Repository::getCalendarActivate() {
+    return getCalendarActivateI();
+}
 
 Repository REPO;
 
@@ -223,5 +258,42 @@ String Repository::getICCIDI() const {
 
 void Repository::setICCIDI(String iccid) {
     Log.verbose("set ICCID:%s\n", iccid.c_str());
+    Serial.println(iccid.length());
+
     iccid.toCharArray(configuration.iccid, STR_LENGHT);
 }
+
+void Repository::setCalendarWorkDayI(int day) {
+    configuration.calendarWorkDay = day;
+}
+
+int Repository::getCalendarWorkDayI() {
+    return configuration.calendarWorkDay;
+}
+
+void Repository::setCalendarStartTimeI(int time) {
+    configuration.calendarStartTime = time;
+}
+
+int Repository::getCalendarStartTimeI() {
+    return configuration.calendarStartTime;
+}
+
+void Repository::setCalendarEndTimeI(int time) {
+    configuration.calendarEndTime = time;
+
+}
+
+int Repository::getCalendarEndTimeI() {
+    return configuration.calendarEndTime;
+}
+
+
+void Repository::setCalendarActivateI(bool activate) {
+    configuration.calendarActivate = activate;
+}
+
+bool Repository::getCalendarActivateI() {
+    return configuration.calendarActivate;
+}
+

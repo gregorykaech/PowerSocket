@@ -10,6 +10,7 @@
 #define STR_LENGHT 20
 
 struct Configuration {
+    bool valid;
     char masterNumber[STR_LENGHT];
     char familyNumber_0[STR_LENGHT];
     char familyNumber_1[STR_LENGHT];
@@ -18,13 +19,19 @@ struct Configuration {
     char password[STR_LENGHT];
     char iccid[STR_LENGHT];
     boolean smsUserNotification;
-    bool valid;
+    int calendarWorkDay;
+    int calendarStartTime;
+    int calendarEndTime;
+    bool calendarActivate;
 };
 
 class Repository {
 public:
     Repository();
 
+    //
+    // Number
+    //
     void setMasterNumber(String &number);
 
     String getMasterNumber();
@@ -37,21 +44,49 @@ public:
 
     boolean containsFamilyNumber(String &number);
 
+    //
+    // Password
+    //
     void setPassword(String &password);
 
     String getPassword();
 
-    void reset();
-
+    //
+    // Notification
+    //
     boolean getSmsUserNotification() const;
 
     void setSmsUserNotification(boolean smsUserNotification);
 
+    //
+    // Others
+    //
     static boolean isEmpty(String const &aString);
 
-    const String getICCID();
+    void reset();
+
+    String getICCID();
 
     void setICCID(String iccid);
+
+    //
+    // Calendar
+    //
+    void setCalendarWorkDay(int workDay);
+
+    void setCalendarStartTime(int startTime);
+
+    void setCalendarEndTime(int endTime);
+
+    int getCalendarWorkDay();
+
+    int getCalendarStartTime();
+
+    int getCalendarEndTime();
+
+    void setCalendarActivate(bool activate);
+
+    bool getCalendarActivate();
 
 private:
     Configuration configuration;
@@ -94,6 +129,21 @@ private:
 
     void setICCIDI(String iccid);
 
+    void setCalendarWorkDayI(int day);
+
+    int getCalendarWorkDayI();
+
+    void setCalendarStartTimeI(int time);
+
+    int getCalendarStartTimeI();
+
+    void setCalendarEndTimeI(int time);
+
+    int getCalendarEndTimeI();
+
+    void setCalendarActivateI(bool activate);
+
+    bool getCalendarActivateI();
 };
 
 extern Repository REPO;
